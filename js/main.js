@@ -278,3 +278,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+
+// Clinic Gallery Lightbox
+document.addEventListener('DOMContentLoaded', () => {
+  const galleryImages = Array.from(document.querySelectorAll('.experience-media-wrap img'));
+  if (!galleryImages.length) return;
+
+  const lightbox = document.createElement('div');
+  lightbox.className = 'clinic-lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Visualização ampliada da foto');
+  lightbox.innerHTML = `
+    <button type="button" class="clinic-lightbox-close" aria-label="Fechar imagem"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="clinic-lightbox-nav clinic-lightbox-prev" aria-label="Foto anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="clinic-lightbox-content">
+      <img src="" alt="" class="clinic-lightbox-img">
+      <p class="clinic-lightbox-caption"></p>
+    </div>
+    <button type="button" class="clinic-lightbox-nav clinic-lightbox-next" aria-label="Próxima foto"><i class="fa-solid fa-chevron-right"></i></button>
+  `;
+  document.body.appendChild(lightbox);
+
+  const imgEl = lightbox.querySelector('.clinic-lightbox-img');
+  const captionEl = lightbox.querySelector('.clinic-lightbox-caption');
+  const closeBtn = lightbox.querySelector('.clinic-lightbox-close');
+  const prevBtn = lightbox.querySelector('.clinic-lightbox-prev');
+  const nextBtn = lightbox.querySelector('.clinic-lightbox-next');
+
+  let currentIndex = 0;
+
+  const showImage = (index) => {
+    currentIndex = (index + galleryImages.length) % galleryImages.length;
+    const target = galleryImages[currentIndex];
+    imgEl.src = target.src;
+    imgEl.alt = target.alt;
+    captionEl.textContent = target.alt || '';
+  };
+
+  const openLightbox = (index) => {
+    showImage(index);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  galleryImages.forEach((img, index) => {
+    img.addEventListener('click', () => openLightbox(index));
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showImage(currentIndex - 1);
+  });
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showImage(currentIndex + 1);
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+    if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+  });
+});

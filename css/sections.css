@@ -1780,3 +1780,122 @@
     min-height: 48px;
   }
 }
+
+
+/* ==========================================================
+   CLINIC PHOTO LIGHTBOX
+========================================================== */
+.exp-main-img-card img,
+.clinic-gallery-item img {
+  cursor: zoom-in;
+}
+
+.clinic-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(6, 13, 28, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.clinic-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.clinic-lightbox-content {
+  position: relative;
+  max-width: min(92vw, 960px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clinic-lightbox-img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(201, 162, 74, 0.5);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+  object-fit: contain;
+}
+
+.clinic-lightbox-caption {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.clinic-lightbox-close,
+.clinic-lightbox-nav {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  color: #FFFFFF;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 10055;
+}
+
+.clinic-lightbox-close:hover,
+.clinic-lightbox-nav:hover {
+  background: var(--gold-500);
+  color: var(--navy-950);
+  transform: scale(1.06);
+}
+
+.clinic-lightbox-close {
+  top: 20px;
+  right: 20px;
+}
+
+.clinic-lightbox-prev {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.clinic-lightbox-next {
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.clinic-lightbox-prev:hover,
+.clinic-lightbox-next:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .clinic-lightbox {
+    padding: 14px;
+  }
+  .clinic-lightbox-prev {
+    left: 10px;
+  }
+  .clinic-lightbox-next {
+    right: 10px;
+  }
+  .clinic-lightbox-close,
+  .clinic-lightbox-nav {
+    width: 40px;
+    height: 40px;
+  }
+}
